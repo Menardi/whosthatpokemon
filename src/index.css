@@ -179,6 +179,33 @@ ul {
   border-bottom-left-radius: 10px;
 }
 
+.settings-challenge {
+  gap: 5px;
+  padding: 5px;
+}
+
+.settings-challenge .challenge-code {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px;
+  font-size: 80%;
+}
+
+.settings-challenge .challenge-message {
+  margin: 0;
+  font-size: 80%;
+  color: var(--color-text-contrast);
+}
+
+.settings-challenge .challenge-length {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  font-size: 80%;
+  color: var(--color-text-contrast);
+}
+
 .stats .menu-section-inner {
   border-top-right-radius: 10px;
   border-bottom-right-radius: 10px;

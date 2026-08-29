@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo } from 'preact/hooks';
 import type { JSXInternal } from 'preact/src/jsx';
 
 import { POKEMON_NAMES } from '../constants/pokemon';
-import { useAppDispatch, useAppSelector } from '../store';
+import { useAppDispatch } from '../store';
+import type { RunStatsState } from '../store/runStatsSlice';
 import { StatsTableKey, setStatsTableSort } from '../store/statsSlice';
 import { useLang, useSettings, useStats } from '../util/hooks';
 import { formatStatTime } from '../util/stats';
@@ -14,9 +15,11 @@ function isNotNull<T> (arg: T): arg is Exclude<T, null> {
 
 type StatsModalProps = {
   onClose: () => void;
+  /** When provided, show only these per-pokémon stats (run results) instead of lifetime stats. */
+  runStats?: RunStatsState;
 };
 
-const StatsModal = ({ onClose }: StatsModalProps) => {
+const StatsModal = ({ onClose, runStats }: StatsModalProps) => {
   const dispatch = useAppDispatch();
 
   const lang = useLang();
@@ -35,11 +38,12 @@ const StatsModal = ({ onClose }: StatsModalProps) => {
   }, []);
 
   const tableData = useMemo(() => {
+    const pokemonData = runStats ? runStats.pokemon : stats.pokemon;
     const sortSign = stats.tableSort.ascending ? -1 : 1;
 
     const data = Object.values(POKEMON_NAMES)
       .map((pokemon) => {
-        const pokemonStats = stats.pokemon[pokemon.number];
+        const pokemonStats = pokemonData[pokemon.number];
 
         if (!pokemonStats) return null;
 
@@ -57,7 +61,7 @@ const StatsModal = ({ onClose }: StatsModalProps) => {
       });
 
     return data;
-  }, [stats]);
+  }, [runStats, stats]);
 
   const onHeaderClick = useCallback((ev: JSXInternal.TargetedMouseEvent<HTMLTableCellElement>) => {
     const key = ev.currentTarget.getAttribute('data-sort-key') as StatsTableKey;
@@ -71,6 +75,11 @@ const StatsModal = ({ onClose }: StatsModalProps) => {
       <div className={styles.backdrop} onClick={onClose} />
 
       <div className={styles.content}>
+        {runStats && (
+          <div className={styles.runSummary}>
+            {`${runStats.correct} / ${runStats.total} ${lang.statsTimesCorrect}`}
+          </div>
+        )}
         <table className={styles.table} cellSpacing="0">
           <thead>
             <tr data-sort-ascending={stats.tableSort.ascending}>

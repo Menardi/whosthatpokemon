@@ -24,6 +24,7 @@
   z-index: 102;
   position: relative;
   background-color: var(--color-modal-content);
+  color: #222;
   margin: 32px 12px;
   border-radius: 8px;
   max-width: 100%;
@@ -78,6 +79,16 @@
       color: var(--color-text-contrast);
     }
   }
+}
+
+.runSummary {
+  padding: 12px 16px;
+  font-size: 110%;
+  font-weight: bold;
+  text-align: center;
+  background-color: var(--color-primary);
+  color: var(--color-text-contrast);
+  border-radius: 8px 8px 0 0;
 }
 
 .closeButton {

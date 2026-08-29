@@ -3,10 +3,11 @@ import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 
 import { gameSlice } from './gameSlice';
+import { runStatsSlice } from './runStatsSlice';
 import { settingsSlice } from './settingsSlice';
 import { statsSlice } from './statsSlice';
 
-const rootReducer = combineReducers({
+const persistedSlicesReducer = combineReducers({
   [gameSlice.name]: gameSlice.reducer,
   [settingsSlice.name]: settingsSlice.reducer,
   [statsSlice.name]: statsSlice.reducer,
@@ -16,10 +17,16 @@ const persistedReducer = persistReducer({
   key: 'wtp',
   version: 1,
   storage: localStorage,
-}, rootReducer);
+}, persistedSlicesReducer);
+
+// runStats lives outside the persisted reducer so it always starts fresh on page load
+const rootReducer = combineReducers({
+  persisted: persistedReducer,
+  [runStatsSlice.name]: runStatsSlice.reducer,
+});
 
 export const store = configureStore({
-  reducer: persistedReducer,
+  reducer: rootReducer,
   middleware: (getDefaultMiddleware) => (
     getDefaultMiddleware({
       serializableCheck: {
@@ -31,9 +38,7 @@ export const store = configureStore({
 
 export const persistor = persistStore(store);
 
-// Infer the `RootState` and `AppDispatch` types from the store itself
 export type RootState = ReturnType<typeof rootReducer>;
-// Inferred type: {posts: PostsState, comments: CommentsState, users: UsersState}
 export type AppDispatch = typeof store.dispatch;
 
 export const useAppDispatch: () => AppDispatch = useDispatch;

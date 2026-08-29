@@ -70,7 +70,21 @@ const LANG_EN = {
   statsAverageTime: 'Avg Time',
   statsTimesSeen: 'Times Seen',
   statsTimesCorrect: 'Correct %',
+  challenge: 'Challenge',
+  challengeLength: 'Length',
+  challengeLengthAll: 'All',
+  challengeNew: 'New challenge',
+  challengeCopy: 'Copy code',
+  challengeCopied: 'Copied!',
+  challengeCurrentCode: 'Your current challenge code',
+  challengePasteCode: 'Paste a challenge code',
+  challengeImport: 'Import',
+  challengeInvalid: 'That challenge code is not valid',
+  challengeConfirm: 'This will abandon your current run. Continue?',
+  yes: 'Yes',
+  no: 'No',
 };
+
 
 export type TranslationKey = keyof typeof LANG_EN;
 
@@ -111,7 +125,21 @@ const LANG_FR: TranslationObject = {
   language: 'Langue',
   settings: 'Options',
   stats: 'Stats',
+  challenge: 'Défi',
+  challengeLength: 'Longueur',
+  challengeLengthAll: 'Tous',
+  challengeNew: 'Nouveau défi',
+  challengeCopy: 'Copier le code',
+  challengeCopied: 'Copié !',
+  challengeCurrentCode: 'Votre code de défi actuel',
+  challengePasteCode: 'Collez un code de défi',
+  challengeImport: 'Importer',
+  challengeInvalid: "Ce code de défi n'est pas valide",
+  challengeConfirm: 'Cela abandonnera votre partie en cours. Continuer ?',
+  yes: 'Oui',
+  no: 'Non',
 };
+
 
 const LANG_DE: TranslationObject = {
   title: 'Wer ist das Pokémon?',
@@ -145,7 +173,21 @@ const LANG_DE: TranslationObject = {
   language: 'Sprache',
   settings: 'Options',
   stats: 'Statistik',
+  challenge: 'Herausforderung',
+  challengeLength: 'Länge',
+  challengeLengthAll: 'Alle',
+  challengeNew: 'Neue Herausforderung',
+  challengeCopy: 'Code kopieren',
+  challengeCopied: 'Kopiert!',
+  challengeCurrentCode: 'Dein aktueller Challenge-Code',
+  challengePasteCode: 'Challenge-Code einfügen',
+  challengeImport: 'Importieren',
+  challengeInvalid: 'Dieser Challenge-Code ist ungültig',
+  challengeConfirm: 'Dadurch wird dein aktueller Lauf verworfen. Fortfahren?',
+  yes: 'Ja',
+  no: 'Nein',
 };
+
 
 const LANG_JA: TranslationObject = {
   title: 'だれだ？',
@@ -179,7 +221,21 @@ const LANG_JA: TranslationObject = {
   language: 'ランゲージ',
   settings: 'オプション',
   stats: 'レコード',
+  challenge: 'チャレンジ',
+  challengeLength: '匹数',
+  challengeLengthAll: 'すべて',
+  challengeNew: '新しいチャレンジ',
+  challengeCopy: 'コードをコピー',
+  challengeCopied: 'コピーしました！',
+  challengeCurrentCode: '現在のチャレンジコード',
+  challengePasteCode: 'チャレンジコードを貼り付け',
+  challengeImport: 'インポート',
+  challengeInvalid: 'そのチャレンジコードは無効です',
+  challengeConfirm: '現在のプレイを破棄します。続行しますか？',
+  yes: 'はい',
+  no: 'いいえ',
 };
+
 
 const LANG_ZH: TranslationObject = {
   title: '我是谁？',
@@ -213,7 +269,21 @@ const LANG_ZH: TranslationObject = {
   language: '语言',
   settings: '设置',
   stats: '状态',
+  challenge: '挑战',
+  challengeLength: '数量',
+  challengeLengthAll: '全部',
+  challengeNew: '新挑战',
+  challengeCopy: '复制代码',
+  challengeCopied: '已复制！',
+  challengeCurrentCode: '您当前的挑战代码',
+  challengePasteCode: '粘贴挑战代码',
+  challengeImport: '导入',
+  challengeInvalid: '该挑战代码无效',
+  challengeConfirm: '这将放弃当前的游戏进度。继续吗？',
+  yes: '是',
+  no: '否',
 };
+
 
 export const TRANSLATIONS = {
   en: LANG_EN,

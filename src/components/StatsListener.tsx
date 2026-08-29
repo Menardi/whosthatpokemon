@@ -1,6 +1,7 @@
 import { useEffect } from 'preact/hooks';
 
 import { useAppDispatch } from '../store';
+import { setRunAnswered } from '../store/runStatsSlice';
 import { setAnswered } from '../store/statsSlice';
 import { useCurrentPokemonNumber, useGameState, useSettings } from '../util/hooks';
 
@@ -16,12 +17,14 @@ const StatsListener = () => {
 
   useEffect(() => {
     if (gameState.answered) {
-      dispatch(setAnswered({
+      const payload = {
         difficulty: settings.difficulty,
         isCorrect: gameState.answered === 'correct',
         pokemonNumber: pokemonNumber,
         timeStarted: gameState.lastLoadedTime,
-      }));
+      };
+      dispatch(setAnswered(payload));
+      dispatch(setRunAnswered(payload));
     }
   }, [gameState.answered]);
 
